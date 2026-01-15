@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ✨</title>
+
+<style>
+  :root {
+    --accent: #8b5cf6;
+    --bg: #f6f1ff;
+    --text: #2e1a47;
+    --glow: rgba(139, 92, 246, 0.6);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+  }
+
+  /* ✨ MAGIC OVERLAY */
+  .magic {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 20% 30%, var(--glow), transparent 40%),
+      radial-gradient(circle at 80% 60%, var(--glow), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .magic.active {
+    opacity: 1;
+  }
+
+  /* SLIDER */
+  .slider {
+    display: flex;
+    width: 500vw;
+    height: 100vh;
+    transition: transform 0.9s cubic-bezier(.22,1,.36,1);
+    filter: none;
+  }
+
+  .slider.magic-move {
+    filter: blur(6px) brightness(1.05);
+  }
+
+  section {
+    width: 100vw;
+    height: 100vh;
+    flex-shrink: 0;
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 1rem;
+    max-width: 460px;
+    line-height: 1.6;
+    margin: 8px 0;
+  }
+
+  button {
+    margin-top: 28px;
+    padding: 14px 30px;
+    border-radius: 999px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 0 18px var(--glow);
+  }
+
+  button:active {
+    transform: scale(0.96);
+  }
+
+  /* ICONS */
+  .icon {
+    font-size: 64px;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* GIFT */
+  .gift {
+    font-size: 72px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .gift:active {
+    transform: scale(0.9) rotate(-5deg);
+  }
+
+  /* CANDLES */
+  .number-cake {
+    display: flex;
+    gap: 14px;
+    margin: 30px 0;
+  }
+
+  .number-candle {
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--accent);
+    position: relative;
+    cursor: pointer;
+    text-shadow: 0 0 14px var(--glow);
+  }
+
+  .flame {
+    width: 10px;
+    height: 16px;
+    background: gold;
+    border-radius: 50%;
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.4s infinite alternate;
+  }
+
+  @keyframes flicker {
+    from { transform: translateX(-50%) scale(1); }
+    to { transform: translateX(-50%) scale(1.3); }
+  }
+
+  .blown .flame {
+    display: none;
+  }
+
+  /* HEART */
+  .heart {
+    font-size: 46px;
+    margin-top: 16px;
+    animation: pulse 1.4s infinite ease-in-out;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.25); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="magic" id="magic"></div>
+
+<div class="slider" id="slider">
+
+  <!-- PAGE 1 -->
+  <section>
+    <div class="icon">✨🏰✨</div>
+    <h1>Hello, zemielleee </h1>
+    <h1><p>i dont know your favorite color nakita ko lang kanina na purple yung binigay nila sayo HAHAHAHAHA.</p></h1>
+    <button onclick="goTo(1)">click mo to bili bili</button>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section>
+    <div class="icon">🎀</div>
+    <p><h1>click mo yung gift bilis bilis HGAGAGAHAHAH.</p></h1>
+    <div class="gift" onclick="goTo(2)">🎁</div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section>
+    <div class="icon">🎂</div>
+    <h1>HAPPY BIRTHDAYYYYY MIELLLLLLLL</h1>
+    <p><h1>SYEMPRE ANO BA ANG BIRTHDAY KUNG WALANG CANDLES TO WISH FOR MAKE A WISSHHHHHHHHHHH 1,2,3 AHAHHAHAHAHHAHAHAH.</h1></p>
+
+    <!-- CHANGE AGE HERE -->
+    <div class="number-cake">
+      <div class="number-candle" onclick="blow(this)">
+        1<div class="flame"></div>
+      </div>
+      <div class="number-candle" onclick="blow(this)">
+        8<div class="flame"></div>
+      </div>
+    </div>
+
+    <button onclick="goTo(3)">OH PINDUTIN MO ULITTT TOO LAST NA LAST NA HWAHHAHAHA</button>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section>
+    <div class="icon">🧚‍♀️</div>
+    <h1>HAPPY BIRTHDAYYY MIELLLLLLL</h1>
+    <p>
+      UHM I DONT KNOW HOW TO START SO HAPPIEST BIRTHDAYYYY MIELLE,<br>
+      I DIDNT EXPECT THAT WERE GONNA BE FRIENNDSSSSS THANK YOU FOR YOUR PATIENCEEE IN MY NOISINESS ATTITUDE IM GRATEFULL TO HAVE YOU AS A FRIEND AHAHHAHAHA,YOUR KINDNESS IS INEVITABLEEEE WHAHAHHAHAHA<br>
+      THANK YOU AKING TROPA ENJOY YOUR DAY I HOPE THAT YOU BECAME SUCCESFULLLLLL IN YOUR CAREER/LIFE WALA AKONG MAISIP NA WISH E SORRY PERO LAHAT KASI NG WISH PARANG NASABI NA SAYO WISH KO NALANG LAHAT NG WISHES NILA SAYO IS MATUPADDD.
+    </p>
+    <button onclick="goTo(4)">Next</button>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section>
+    <div class="icon">💜✨</div>
+    <h1>FOREVER AND AWALYS CHERISH OUR FRIENDSHIP EVEN THO WERE NOT SUPER CLOSEEEE LIKE SUPER DUPER</h1>
+    <p>HAPPY HAPPY HAPPY BIRTHDAYYYYYY.</p>
+    <div class="heart">💜</div>
+    <p>BABYEEEE NA WALA NATO WHAHAHHAHAHHAA BLEHH BABYE BABYE BABYE BYE BYE NA OO NA BYE NA NGA BYE BYE BYE BYE LASSST NA BABYEEE.</p>
+  </section>
+
+</div>
+
+<script>
+  const slider = document.getElementById("slider");
+  const magic = document.getElementById("magic");
+
+  function goTo(page) {
+    magic.classList.add("active");
+    slider.classList.add("magic-move");
+
+    slider.style.transform = `translateX(-${page * 100}vw)`;
+
+    setTimeout(() => {
+      magic.classList.remove("active");
+      slider.classList.remove("magic-move");
+    }, 800);
+  }
+
+  function blow(candle) {
+    candle.classList.add("blown");
+  }
+</script>
+
+</body>
+</html>
